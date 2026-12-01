@@ -20,7 +20,7 @@ def audit_csv(text):
             if (start.tzinfo is None) != (end.tzinfo is None): raise ValueError("start and end must use the same timezone style")
             if end <= start: raise ValueError("end must be later than start")
             shifts.append({"line":line,"volunteer":volunteer,"role":role,"start":start,"end":end})
-        except (ValueError, TypeError) as exc: errors.append({"line":line,"message":str(exc)})
+        except (ValueError, TypeError, AttributeError) as exc: errors.append({"line":line,"message":str(exc)})
     grouped = defaultdict(list)
     for shift in shifts: grouped[shift["volunteer"].casefold()].append(shift)
     conflicts = []
